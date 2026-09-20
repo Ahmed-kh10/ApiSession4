@@ -1,5 +1,4 @@
 ﻿using E_Commerce.Application.Contracts;
-using E_Commerce.Application.Profiles;
 using E_Commerce.Application.Services;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -11,7 +10,11 @@ namespace E_Commerce.Application
         {
             services.AddAutoMapper(c => { } , typeof(ApplicationsServicesRegistration).Assembly);
             services.AddScoped<IProductServices, ProductService>();
-            services.Configure<UrlSettings>(options => options.BaseUrl = "https://localhost:5001"); 
+            services.AddScoped<IBasketService, BasketService>();
+            services.AddSingleton<ICacheService, CacheService>();
+            services.AddScoped<IAuthenticationService, AuthenticationService>();
+            services.AddScoped<IOrderService, OrderService>();
+            services.AddScoped<IPaymentService, PaymentService>();
             return services;
         }
     }

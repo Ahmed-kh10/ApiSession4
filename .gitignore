@@ -7,3 +7,26 @@ obj/
 
 *.user
 *.suo
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# appsettings with secrets — commit only appsettings.Example.json
+appsettings.Development.json
+appsettings.Local.json
+
+# NuGet
+*.nupkg
+packages/
+
+# Rider / VS Code
+.idea/
+.vscode/

@@ -1,6 +1,7 @@
 ﻿using E_Commerce.Application.Common;
 
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace E_Commerce.API.Controllers
 {
@@ -58,6 +59,12 @@ namespace E_Commerce.API.Controllers
                 return ToProblem(result.Errors);
             }
         }
+
+        protected string GetEmailFromToken()
+        {
+            return User.FindFirstValue(ClaimTypes.Email) ?? throw new UnauthorizedAccessException("Email claim not found");
+        }
     }
 }
+
 
